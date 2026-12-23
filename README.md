@@ -41,7 +41,7 @@ Submitted a pentest report to ACME. Feedback confirmed several critical vulnerab
 
 ## Evidence
 
-![Pentest engagement email and scoping document from Fred](screenshots/01-pentest-engagement-scope.png)
+![Pentest engagement email and scoping document from Fred Blog](screenshots/01-pentest-engagement-scope.png)
 
 ![Vulnerability scan of target IP address](screenshots/02-vulnerability-scan.png)
 
