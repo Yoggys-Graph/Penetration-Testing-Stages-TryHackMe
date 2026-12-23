@@ -52,12 +52,15 @@ Submitted a pentest report to ACME. Feedback confirmed several critical vulnerab
 ## Blue-Team Takeaways
 
 Understanding attacker stages improves SOC detection:
-Attacker Stage	SOC Detection Opportunity
-OSINT	Monitor exposed employee and system information
-Scanning	Alert on repeated port and vulnerability scans
-Exploitation	Alert on reverse connections and unusual processes
-Privilege Escalation	Alert on new admin accounts and privilege changes
-Post-exploitation	Monitor data access by newly privileged accounts
+
+| Attacker Stage | SOC Detection Opportunity |
+| --- | --- |
+| OSINT | Monitor exposed employee and system information |
+| Scanning | Alert on repeated port and vulnerability scans |
+| Exploitation | Alert on reverse connections and unusual processes |
+| Privilege Escalation | Alert on new admin accounts and privilege changes |
+| Post-exploitation | Monitor data access by newly privileged accounts |
+
 Relevant MITRE ATT&CK techniques: T1595 Active Scanning, T1190 Exploit Public-Facing Application, T1078 Valid Accounts, T1068 Exploitation for Privilege Escalation.
 
 ## Lessons Learned
