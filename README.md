@@ -1,155 +1,70 @@
-# Penetration Testing CTF Write-up
-  Capture time flag
-🛡️ CTF Write-up: [SOC Analyst]
+# Penetration Testing Stages
 
----
+**Type:** TryHackMe lab, simulated penetration test engagement
 
-## 📌 Challenge Overview
+**Skills:** Scoping, OSINT, vulnerability scanning, Metasploit, privilege escalation concepts, reporting, attacker methodology
 
-- Platform: [TryHackMe]
-- Difficulty: [Easy]
-- Category: [Network / Web / Forensics / SOC / Threat Detection]
-- Date Completed: [DD-05-2026]
+## Scenario
 
----
+ACME gave permission to perform a penetration test engagement. A statement of work and scoping document were provided by email to define authorized targets and begin the engagement.
 
-## 🎯 Objective
+This lab walked through the stages of a penetration test against a simulated ACME system.
 
-Briefly describe the goal of the challenge.
+## Stages Completed
 
-«Example: Detect suspicious activity and identify the flag from compromised system logs.»
+### 1. Engagement and Scoping
+Reviewed the pentest engagement email from Fred Bloggs and the attached statement of work and scoping document. Testing only proceeds within authorized scope.
 
----
+### 2. Information Gathering and OSINT
+Used open-source information to identify people and systems linked to the organization, including an HR administrator profile, to find an IP address linked to a system the organization might be running.
 
-### 🧠 Scenario (Very Important for Analysts)
+### 3. Vulnerability Scanning
+Scanned the target IP address for vulnerabilities. The scan reported the service was vulnerable, including web and login exposure.
 
-Describe the real-world context.
+### 4. Exploitation
+Used Metasploit against the vulnerable target:
 
-«Example: A company detected unusual login attempts. As a security analyst, your task is to investigate logs and identify potential compromise.»
+```text
+msf exploit(handler) > exploit -k -z
+[*] Exploit running as background job
+[*] Started reverse TCP handler
+[*] Sending stage to target
+[*] Meterpreter session 1 opened
+meterpreter >
+```
 
----
+### 5. Privilege Escalation
+After gaining access as a lower-privileged user, the next stage was escalating to administrator level to access more valuable information.
 
-## 🛠️ Tools & Technologies
+### 6. Reporting
+Submitted a pentest report to ACME. Feedback confirmed several critical vulnerabilities were found in the application and high-privileged user accounts created during testing were removed.
 
-- Wireshark
-- Splunk / ELK
-- Nmap
-- Linux CLI
-- [Add others]
+## Evidence
 
----
+![Pentest engagement email and scoping document from ACME](screenshots/01-pentest-engagement-scope.png)
 
-### 🔎 Step 1: Initial Analysis
+![Vulnerability scan of target IP address](screenshots/02-vulnerability-scan.png)
 
-Explain how you started.
+![Metasploit exploitation opening a Meterpreter session](screenshots/03-metasploit-exploitation.png)
 
-- Reviewed logs / scanned system
-- Identified unusual activity
+## Blue-Team Takeaways
 
-### 🔍 Key Findings:
+Understanding attacker stages improves SOC detection:
+Attacker Stage	SOC Detection Opportunity
+OSINT	Monitor exposed employee and system information
+Scanning	Alert on repeated port and vulnerability scans
+Exploitation	Alert on reverse connections and unusual processes
+Privilege Escalation	Alert on new admin accounts and privilege changes
+Post-exploitation	Monitor data access by newly privileged accounts
+Relevant MITRE ATT&CK techniques: T1595 Active Scanning, T1190 Exploit Public-Facing Application, T1078 Valid Accounts, T1068 Exploitation for Privilege Escalation.
 
-- Suspicious IP:
-- Unusual port activity:
-- Abnormal login attempts:
+## Lessons Learned
 
----
+- Authorization and scope come before any technical testing.
+- Public information about staff and systems helps attackers choose targets.
+- A single vulnerable exposed service can lead to full system access.
+- Reporting and cleanup, removing test admin accounts, are part of the engagement.
 
-### 📊 Step 2: Investigation
+## Limitations
 
-Break down your analysis process.
-
-Example:
-
-- Checked login logs
-- Identified repeated failed attempts
-- Found successful login after brute-force
-
-grep "Failed password" auth.log
-
-Findings:
-
-- Multiple failed logins detected
-- Successful login from unknown IP
-
----
-
-### 🚨 Step 3: Threat Identification
-
-Explain what type of attack occurred.
-
-- Brute-force attack
-- Phishing attempt
-- SQL Injection
-- Malware activity
-
----
-
-## 🧾 Evidence Collected
-
-- IP addresses
-- Log entries
-- File names
-- URLs
-
----
-
-## 🏁 Flag
-
-flag{THM{PENTEST_COMPLETE}
-
-⚠️ Follow platform rules when sharing flags.
-
----
-
-## ⚠️ Risk Assessment
-
-Explain impact clearly (this impresses recruiters):
-
-- Unauthorized system access
-- Data exposure risk
-- Potential lateral movement
-
----
-
-## 🔐 Mitigation & Recommendations (VERY IMPORTANT)
-
-Provide real-world solutions:
-
-- Enable account lockout policies
-- Implement multi-factor authentication (MFA)
-- Monitor logs continuously
-- Block malicious IP addresses
-- Use SIEM alerts
-
----
-
-## 🧠 Lessons Learned
-
-- Importance of log analysis
-- Detecting brute-force patterns
-- Real-world SOC workflow
-
----
-
-## 🔗 Mapping to Frameworks (Optional but Powerful)
-
-- MITRE ATT&CK:
-  - T1110 – Brute Force
-  - T1078 – Valid Accounts
-
----
-
-## 📸 Screenshots
-
-Include:
-
-![Image 1](https://github.com/Yoggys-Graph/SIEM-Dashboard/blob/main/assets/Pentesting%20for%20Portfolio-1.png)
-![Image 2](https://github.com/Yoggys-Graph/SIEM-Dashboard/blob/main/assets/Pentesting%20for%20Portfolio-2.png)
-![Image 3](https://github.com/Yoggys-Graph/SIEM-Dashboard/blob/main/assets/Pentesting%20for%20Portfolio-3.png)
-![Image 4](https://github.com/Yoggys-Graph/SIEM-Dashboard/blob/main/assets/Pentesting%20for%20Portfolio-4.png)
-![Image 5](https://github.com/Yoggys-Graph/SIEM-Dashboard/blob/main/assets/Pentesting%20for%20Portfolio-5.png)
-![Image 6](https://github.com/Yoggys-Graph/SIEM-Dashboard/blob/main/assets/Pentesting%20for%20Portfolio-6.png)
-![Image 7](https://github.com/Yoggys-Graph/SIEM-Dashboard/blob/main/assets/Pentesting%20for%20Portfolio-7.png)
-
----
-
+Guided TryHackMe simulation against a fictional ACME environment. No real organization was tested.
