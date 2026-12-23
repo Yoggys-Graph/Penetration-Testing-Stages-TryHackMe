@@ -41,11 +41,13 @@ Submitted a pentest report to ACME. Feedback confirmed several critical vulnerab
 
 ## Evidence
 
-![Pentest engagement email and scoping document from ACME](screenshots/01-pentest-engagement-scope.png)
+![Pentest engagement email and scoping document from Fred](screenshots/01-pentest-engagement-scope.png)
 
 ![Vulnerability scan of target IP address](screenshots/02-vulnerability-scan.png)
 
 ![Metasploit exploitation opening a Meterpreter session](screenshots/03-metasploit-exploitation.png)
+
+![Pentest engagement email and report feedback from ACME](screenshots/04-pentest-report-feedback.png)
 
 ## Blue-Team Takeaways
 
